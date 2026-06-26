@@ -124,18 +124,18 @@ function  createCards(arr){
 
 function onSubmit(eve){ 
              eve.preventDefault();
-        let newObj ={ 
+        
+    let newObj ={ 
               title:titleControl.value,
               body:bodyControl.value,
-
-        }     
+             }     
 
 
         
 
       makeApiCall('POST', post_url,newObj)
-          .then((res)=>{ 
-               createSingleCard(res);
+          .then(()=>{ 
+               createSingleCard(newObj);
                snackbar('new post added successfully','success');
           })
           .catch((rej)=>{
@@ -299,6 +299,10 @@ function updateSinglePost(updateObj){
           
           div.scrollIntoView({block:'center',behavior:'smooth'})
 }
+
+
+
+
 
 postForm.addEventListener('submit',onSubmit);
 
